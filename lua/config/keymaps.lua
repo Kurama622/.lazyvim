@@ -30,14 +30,14 @@ local all_maps = {
   { mode = "n", lhs = "<down>", rhs = ":res -5<cr>", opts = { noremap = true, silent = true } },
   { mode = "n", lhs = "<left>", rhs = ":vertical resize -5<cr>", opts = { noremap = true, silent = true } },
   { mode = "n", lhs = "<right>", rhs = ":vertical resize +5<cr>", opts = { noremap = true, silent = true } },
-  {
-    mode = "n",
-    lhs = "<leader>am",
-    rhs = function()
-      require("llm.common.api").ModelsPreview()
-    end,
-    opts = { noremap = true, silent = true, desc = " AI Models List" },
-  },
+  -- {
+  --   mode = "n",
+  --   lhs = "<leader>am",
+  --   rhs = function()
+  --     require("llm.common.api").ModelsPreview()
+  --   end,
+  --   opts = { noremap = true, silent = true, desc = " AI Models List" },
+  -- },
   { mode = "n", lhs = "<leader><tab><tab>", rhs = "<cmd>tabnew<cr>", opts = { desc = "New Tab" } },
   { mode = "n", lhs = "<leader>-", rhs = "<C-W>s", opts = { desc = "Split Window Below", remap = true } },
   { mode = "n", lhs = "<leader>|", rhs = "<C-W>v", opts = { desc = "Split Window Right", remap = true } },
@@ -49,6 +49,14 @@ local all_maps = {
       return "<esc>"
     end,
     opts = { expr = true, desc = "Escape and Clear hlsearch" },
+  },
+  {
+    mode = { "t" },
+    lhs = "<C-Space>",
+    rhs = function()
+      return "<C-\\><C-n>"
+    end,
+    opts = { expr = true, desc = "terminal mode -> normal mode" },
   },
 }
 

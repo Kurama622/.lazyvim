@@ -122,7 +122,6 @@ return {
     model = "gpt-4.1-mini",
     api_type = "openai",
     proxy = "noproxy",
-    -- max_tokens = 4096,
     -- temperature = 0.3,
     -- top_p = 0.7,
   },

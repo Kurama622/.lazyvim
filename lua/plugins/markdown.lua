@@ -64,6 +64,7 @@ return {
           ensure_installed = {
             "c",
             "cpp",
+            "cuda",
             "lua",
             "vim",
             "vimdoc",
@@ -130,6 +131,26 @@ return {
           },
         },
         bullet = { highlight = "String" },
+        pipe_table = { enabled = false },
+        link = { enabled = false, wiki = { enabled = false, conceal_destination = false } },
+        win_options = {
+          -- Window options to use that change between rendered and raw view.
+
+          -- @see :h 'conceallevel'
+          conceallevel = {
+            -- Used when not being rendered, get user setting.
+            default = vim.o.conceallevel,
+            -- Used when being rendered, concealed text is completely hidden.
+            rendered = 0,
+          },
+          -- @see :h 'concealcursor'
+          concealcursor = {
+            -- Used when not being rendered, get user setting.
+            default = vim.o.concealcursor,
+            -- Used when being rendered, show concealed text in all modes.
+            rendered = "",
+          },
+        },
         dash = {
           enabled = true,
           icon = "─",

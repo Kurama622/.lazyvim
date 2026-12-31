@@ -349,7 +349,6 @@ return {
 
   {
     "saghen/blink.cmp",
-    dependencies = { "Kurama622/llm.nvim" },
     version = "1.*",
     event = "InsertEnter",
     opts = {
@@ -361,35 +360,6 @@ return {
           scrollbar = false,
           border = "rounded",
           winhighlight = "Normal:BlinkCmpMenu,FloatBorder:FloatBorder",
-
-          draw = {
-            components = {
-              kind_icon = {
-                ellipsis = false,
-                text = function(ctx)
-                  if ctx.item.kind_name == "llm" then
-                    return " "
-                  else
-                    return ctx.kind_icon
-                  end
-                end,
-
-                highlight = function(ctx)
-                  if ctx.item.kind_name == "llm" then
-                    return "BlinkCmpKindSnippet"
-                  else
-                    return ctx.kind_hl
-                  end
-                end,
-              },
-            },
-
-            -- columns = {
-            --   { "kind_icon", "kind" },
-            --   { "label", "label_description", gap = 1 },
-            --   { "source_name", "source_id", gap = 1 },
-            -- },
-          },
         },
         documentation = { window = { border = "rounded" } },
         trigger = {
@@ -401,33 +371,13 @@ return {
 
       keymap = {
         preset = "default",
-        ["<C-y>"] = {
-          function(cmp)
-            cmp.show({ providers = { "llm" } })
-          end,
-        },
         ["<CR>"] = { "select_and_accept", "fallback" },
         ["<C-space>"] = { "hide" },
       },
 
       sources = {
         -- if you want to use auto-complete
-        default = { "lsp", "path", "snippets", "buffer", "llm" },
-        per_filetype = {
-          -- optionally inherit from the `default` sources
-          llm = { inherit_defaults = false },
-        },
-
-        ---@note Windsurf does not require the following configuration
-        -- providers = {
-        --   llm = {
-        --     name = "LLM",
-        --     module = "llm.common.completion.frontends.blink",
-        --     timeout_ms = 10000,
-        --     score_offset = 100,
-        --     async = true,
-        --   },
-        -- },
+        default = { "lsp", "path", "snippets", "buffer" },
       },
     },
   },
@@ -453,7 +403,6 @@ return {
     "Kurama622/qfrun.nvim",
     cmd = { "QfCompile", "QfRecompile" },
     opts = {
-      parse_stdout_as_stderr = false,
       enable_diagnostic = true,
       rust = "rustc ${SRC} && ./${TARGET}",
       cpp = {
@@ -462,6 +411,11 @@ return {
         { cmd = "make", desc = "build by make" },
       },
       c = "gcc -Wall ${SRC} -o ${TARGET} && ./${TARGET}",
+      typst = "tinymist preview ${SRC}",
+      sh = {
+        { cmd = "bash ${SRC}", desc = "qf mode" },
+        { cmd = "", on_done = "bash ${SRC}", desc = "term mode" },
+      },
 
       -- popup_win_opts = {
       --   relative = "editor",
@@ -592,6 +546,23 @@ return {
         date = "DashboardDate",
         footer = "DashboardFooter",
       },
+    },
+  },
+  {
+    "chomosuke/typst-preview.nvim",
+    ft = "typst",
+    version = "1.*",
+    opts = {}, -- lazy.nvim will implicitly calls `setup {}`
+  },
+  {
+    "Kurama622/agent-cli.nvim",
+    opts = {
+      cmd = "qodercli",
+    },
+    keys = {
+      { "<leader>qd", "<cmd>AgentCliToggle<CR>", mode = { "n", "t" }, desc = "Open Qoder" },
+      { "<leader>af", "<cmd>AgentCliAddFile<CR>", mode = "n", desc = "Add File to Qoder" },
+      { "<leader>as", "<cmd>AgentCliAddSnippet<CR>", mode = "v", desc = "Add Snippet to Qoder" },
     },
   },
 }

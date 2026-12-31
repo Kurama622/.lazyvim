@@ -12,6 +12,10 @@ return {
     enabled = false,
   },
   {
+    "Kurama622/llm.nvim",
+    enabled = false,
+  },
+  {
     "https://git.sr.ht/~whynothugo/lsp_lines.nvim",
     enabled = false,
   },
