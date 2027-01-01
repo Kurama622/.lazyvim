@@ -557,7 +557,7 @@ return {
   {
     "Kurama622/agent-cli.nvim",
     opts = {
-      cmd = "qodercli",
+      cmd = "qoderclicn",
     },
     keys = {
       { "<leader>qd", "<cmd>AgentCliToggle<CR>", mode = { "n", "t" }, desc = "Open Qoder" },

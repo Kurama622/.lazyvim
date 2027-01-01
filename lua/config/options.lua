@@ -1,4 +1,4 @@
-local opt, g, env, fn, lsp, diagnostic = vim.opt, vim.g, vim.env, vim.fn, vim.lsp, vim.diagnostic
+local o, g, env, fn, lsp, diagnostic = vim.o, vim.g, vim.env, vim.fn, vim.lsp, vim.diagnostic
 
 g.mapleader = " "
 g.maplocalleader = "\\"
@@ -6,27 +6,27 @@ g.autoformat = true
 
 -- tab -> spaces
 -- :retab!
-opt.listchars = { tab = "▸~", trail = "▫" }
-opt.fillchars:append({ diff = " " })
-opt.shiftwidth = 2
-opt.tabstop = 2
-opt.formatexpr = "v:lua.require'conform'.formatexpr()"
-opt.formatoptions = "jcroqlnt"
-opt.completeopt = "menu,menuone,noselect"
+o.listchars = { tab = "▸~", trail = "▫" }
+o.fillchars = "diff: "
+o.shiftwidth = 2
+o.tabstop = 2
+o.formatexpr = "v:lua.require'conform'.formatexpr()"
+o.formatoptions = "jcroqlnt"
+o.completeopt = "menu,menuone,noselect"
 -- opt.fileencodings = { "utf-8", "gbk", "ucs-bom", "cp936" }
-opt.expandtab = true
-opt.number = true
-opt.clipboard = env.SSH_TTY and "" or "unnamedplus"
-opt.wrap = true
-opt.linebreak = false
-opt.spell = false
-opt.termguicolors = true
-opt.conceallevel = 2
-opt.undofile = true
-opt.undolevels = 10000
-opt.smartindent = true
-opt.laststatus = 3
-opt.timeoutlen = 1000
+o.expandtab = true
+o.number = true
+o.clipboard = env.SSH_TTY and "" or "unnamedplus"
+o.wrap = true
+o.linebreak = false
+o.spell = false
+o.termguicolors = true
+o.conceallevel = 2
+o.undofile = true
+o.undolevels = 10000
+o.smartindent = true
+o.laststatus = 3
+o.timeoutlen = 1000
 
 local function setup_lsp()
   local config_files = fn.glob(fn.stdpath("config") .. "/lsp/*.lua", false, true)
